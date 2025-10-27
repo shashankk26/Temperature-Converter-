@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background:white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 320px;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: black;
+    }
+    input, select, button {
+      padding: 10px;
+      margin: 10px 0;
+      width: 90%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      background: blue;
+      color: white;
+      cursor: pointer;
+      border: none;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #0056b3 ;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color:green ;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🌡️ Temperature Converter</h2>
+    
+    <input type="text" id="tempInput" placeholder="Enter temperature">
+    
+    <select id="unit">
+      <option value="C">Celsius</option>
+      <option value="F">Fahrenheit</option>
+    </select>
+    
+    <button onclick="convertTemp()">Convert</button>
+    
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function convertTemp() {
+      let temp = document.getElementById("tempInput").value;
+      let unit = document.getElementById("unit").value;
+      let resultDiv = document.getElementById("result");
+
+      // Validate input
+      if (isNaN(temp) || temp.trim() === "") {
+        resultDiv.innerHTML = "⚠️ Please enter a valid number!";
+        resultDiv.style.color = "red";
+        return;
+      }
+
+      temp = parseFloat(temp);
+      let converted, unitLabel;
+
+      if (unit === "C") {
+        converted = (temp * 9/5) + 32;
+        unitLabel = "°F (Fahrenheit)";
+      } else {
+        converted = (temp - 32) * 5/9;
+        unitLabel = "°C (Celsius)";
+      }
+
+      resultDiv.innerHTML = `✅ Converted: ${converted.toFixed(2)} ${unitLabel}`;
+      resultDiv.style.color = "green";
+    }
+  </script>
+</body>
+</html>
